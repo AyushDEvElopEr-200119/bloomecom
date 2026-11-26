@@ -31,17 +31,17 @@ export default function Hero() {
     <section ref={root} className="relative h-screen min-h-[600px] overflow-hidden bg-[#9a9d9c]">
       <video src={videos.hero} autoPlay muted loop playsInline preload="auto" className="absolute inset-0 h-full w-full object-cover" />
       {/* Soft darkening on the left for text, and at the top for the header */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent md:bg-gradient-to-r md:from-black/60 md:via-black/25" />
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/35 to-transparent" />
 
-      <div className="hero-content wrap absolute inset-0 flex flex-col justify-center pt-10 text-paper [text-shadow:0_2px_12px_rgba(0,0,0,0.35)]">
+      <div className="hero-content wrap absolute inset-0 flex flex-col justify-end pt-10 pb-20 md:justify-center md:pb-0 text-paper [text-shadow:0_2px_12px_rgba(0,0,0,0.35)]">
         <p className="hero-eyebrow text-[11px] font-bold tracking-[8px] uppercase">Step into</p>
         <h1 className="mt-5 font-serif font-normal leading-[1.02]">
-          <span className="block overflow-hidden"><span className="hero-line block text-[44px] italic">The</span></span>
-          <span className="block overflow-hidden pb-2"><span className="hero-line block text-[62px]">World <em>of</em> Bloom</span></span>
+          <span className="block overflow-hidden"><span className="hero-line block text-[32px] italic md:text-[44px]">The</span></span>
+          <span className="block overflow-hidden pb-2"><span className="hero-line block text-[44px] md:text-[62px]">World <em>of</em> Bloom</span></span>
         </h1>
-        <p className="hero-sub mt-3 text-[15px] font-light text-paper/90">Handcrafted ensembles crafted for every moment, from rituals to celebrations.</p>
-        <div className="hero-cta mt-12 flex items-center gap-7">
+        <p className="hero-sub mt-3 max-w-[320px] text-[14px] font-light text-paper/90 md:max-w-none md:text-[15px]">Handcrafted ensembles crafted for every moment, from rituals to celebrations.</p>
+        <div className="hero-cta mt-8 flex items-center gap-6 md:mt-12 md:gap-7">
           <Link href="/collections/all" className="bg-white px-[26px] py-[11px] text-[14px] font-medium tracking-[0.7px] text-ink uppercase shadow-[0_4px_20px_rgba(0,0,0,0.25)] transition-colors hover:bg-maroon hover:text-paper">Shop Apparel</Link>
           <Link href="/collections/home" className="border-b-2 border-paper pb-0.5 text-[14px] font-semibold tracking-[0.7px] text-paper uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">Shop Home</Link>
         </div>

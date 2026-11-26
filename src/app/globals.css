@@ -17,6 +17,8 @@
   --color-cocoa: #2e1b17;
 }
 
+html, body { overflow-x: clip; }
+
 body {
   background: #fff;
   color: var(--color-ink);

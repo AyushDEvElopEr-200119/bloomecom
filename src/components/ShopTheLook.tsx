@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { products } from "@/lib/data";
 import { Img, SectionHead } from "./ui";
@@ -10,16 +10,16 @@ export default function ShopTheLook() {
   const items = open === null ? [] : products.slice(open % 4, (open % 4) + 3);
 
   return (
-    <section className="bg-paper py-20">
+    <section className="bg-paper py-12 md:py-20">
       <div className="wrap">
         <SectionHead title="Shop the Look" sub="Complete handcrafted ensembles, styled for you" cta={null} />
-        <div data-stagger className="grid h-[371px] grid-cols-4 gap-3">
+        <div data-stagger className="grid grid-cols-2 gap-2 md:h-[371px] md:grid-cols-4 md:gap-3">
           {[1, 2, 3, 4].map((n, i) => (
-            <button key={n} onClick={() => setOpen(i)} className="group relative overflow-hidden text-left">
+            <button key={n} onClick={() => setOpen(i)} className="group relative aspect-[3/4] overflow-hidden text-left md:aspect-auto">
               <Img seed={`look${n}`} className="transition duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-              <span className="absolute bottom-4 left-5 text-[40px] leading-none font-extralight text-white">{n}</span>
-              <span className="absolute right-4 bottom-5 bg-white/35 px-3 py-1.5 text-[11px] tracking-[1px] text-white uppercase backdrop-blur-sm">Shop look</span>
+              <span className="absolute bottom-3 left-3 text-[30px] md:bottom-4 md:left-5 md:text-[40px] leading-none font-extralight text-white">{n}</span>
+              <span className="absolute right-2 bottom-3 bg-white/35 md:right-4 md:bottom-5 px-3 py-1.5 text-[11px] tracking-[1px] text-white uppercase backdrop-blur-sm">Shop look</span>
             </button>
           ))}
         </div>
@@ -27,7 +27,7 @@ export default function ShopTheLook() {
 
       {/* Drawer */}
       <div className={`fixed inset-0 z-50 bg-ink/40 transition-opacity ${open !== null ? "opacity-100" : "pointer-events-none opacity-0"}`} onClick={() => setOpen(null)} />
-      <aside className={`fixed top-0 right-0 z-50 flex h-full w-[420px] max-w-full flex-col bg-white transition-transform duration-300 ${open !== null ? "translate-x-0" : "translate-x-full"}`}>
+      <aside className={`fixed top-0 right-0 z-50 flex h-full w-[420px] max-w-[90vw] flex-col bg-white transition-transform duration-300 ${open !== null ? "translate-x-0" : "translate-x-full"}`}>
         <div className="flex items-center justify-between border-b border-ink/10 px-6 py-5">
           <p className="font-serif text-[24px]">Items in this look</p>
           <button onClick={() => setOpen(null)} aria-label="Close" className="text-2xl leading-none">×</button>

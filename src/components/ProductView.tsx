@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useRef, useState } from "react";
 import { products, type Product } from "@/lib/data";
 import { useStore } from "@/lib/store";
@@ -31,7 +31,7 @@ export default function ProductView({ p }: { p: Product }) {
 
   return (
     <>
-      <div className="wrap grid gap-10 pb-16 lg:grid-cols-[1.5fr_1fr]">
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-8 pb-12 md:pb-16 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10">
         {/* Gallery */}
         <div>
           <div className="grid grid-cols-2 gap-1">
@@ -42,10 +42,10 @@ export default function ProductView({ p }: { p: Product }) {
             ))}
           </div>
           {p.sizes.length > 1 && (
-            <div className="mt-6 bg-white p-8">
+            <div className="mt-6 overflow-x-auto bg-white p-4 md:p-8">
               <p className="text-center text-[16px] tracking-[4px] uppercase">Size Chart</p>
               <p className="mt-1 text-center text-[11px] text-ink/60">All measurements are in inches</p>
-              <table className="mt-6 w-full text-center text-[12px]">
+              <table className="mt-6 w-full min-w-[460px] text-center text-[12px]">
                 <thead><tr className="border-b border-ink/10">{["Age", "Height", "Shoulder", "Chest", "Waist", "Hip"].map((h) => <th key={h} className="py-2 font-medium">{h}</th>)}</tr></thead>
                 <tbody>{sizeRows.map((r) => <tr key={r[0]} className="border-b border-ink/5">{r.map((c, i) => <td key={i} className="py-2.5">{c}</td>)}</tr>)}</tbody>
               </table>
@@ -55,7 +55,7 @@ export default function ProductView({ p }: { p: Product }) {
 
         {/* Buy box */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h1 className="font-serif text-[28px] leading-tight">{p.name}</h1>
+          <h1 className="font-serif text-[24px] leading-tight md:text-[28px]">{p.name}</h1>
           <p className="mt-2 text-[20px]">
             {price(p.price)}
             {p.mrp && <span className="ml-3 text-[14px] text-ink/40 line-through">{price(p.mrp)}</span>}
@@ -116,9 +116,9 @@ export default function ProductView({ p }: { p: Product }) {
 
       {/* Details */}
       <section className="wrap pb-16">
-        <h2 data-split className="font-serif text-[32px]">Product Details</h2>
+        <h2 data-split className="font-serif text-[26px] md:text-[32px]">Product Details</h2>
         <div className="mt-6 grid gap-10 md:grid-cols-2">
-          <div className="grid grid-cols-2 gap-6 text-[12px]">
+          <div className="grid grid-cols-2 gap-4 text-[12px] md:gap-6">
             {[["Material", p.cat], ["Pattern", "Solid"], ["Craft", "Hand Work"], ["Care", "Gentle hand wash"]].map(([k, v]) => (
               <div key={k} className="border-b border-ink/10 pb-3"><p className="text-ink/50 uppercase">{k}</p><p className="mt-1">{v}</p></div>
             ))}
@@ -138,11 +138,11 @@ export default function ProductView({ p }: { p: Product }) {
         <div className="wrap grid items-center gap-10 md:grid-cols-[1fr_1.4fr]">
           <div>
             <p className="text-[10px] tracking-[8px] uppercase">The Material Edit</p>
-            <h2 className="mt-4 font-serif text-[40px] leading-tight">{p.cat}<br /><em>Breathable by Nature</em></h2>
+            <h2 className="mt-4 font-serif text-[30px] leading-tight md:text-[40px]">{p.cat}<br /><em>Breathable by Nature</em></h2>
             <p className="mt-4 text-[13px] font-light text-earth">Spun, woven and finished by hand — a fabric that softens with every wash.</p>
             <a href="#" className="mt-6 inline-block border-b border-ink text-[12px] uppercase">Explore the fabric</a>
           </div>
-          <div data-stagger className="grid h-[420px] grid-cols-2 grid-rows-2 gap-2">
+          <div data-stagger className="grid h-[320px] grid-cols-2 grid-rows-2 gap-2 md:h-[420px]">
             <div className="row-span-2"><Img seed={`${p.seed}-m1`} /></div>
             <Img seed={`${p.seed}-m2`} w={600} h={400} />
             <Img seed={`${p.seed}-m3`} w={600} h={400} />
@@ -153,11 +153,11 @@ export default function ProductView({ p }: { p: Product }) {
       {/* Shop similar */}
       <section className="wrap py-16">
         <div className="mb-8 flex items-end justify-between">
-          <h2 className="font-serif text-[32px]">Shop Similar</h2>
+          <h2 className="font-serif text-[26px] md:text-[32px]">Shop Similar</h2>
           <Arrows onPrev={() => strip.current?.scrollBy({ left: -600, behavior: "smooth" })} onNext={() => strip.current?.scrollBy({ left: 600, behavior: "smooth" })} />
         </div>
         <div ref={strip} className="no-scrollbar flex gap-4 overflow-x-auto">
-          {pool.slice(0, 8).map((x) => <div key={x.id} className="w-[220px] shrink-0"><ProductCard p={x} /></div>)}
+          {pool.slice(0, 8).map((x) => <div key={x.id} className="w-[160px] shrink-0 md:w-[220px]"><ProductCard p={x} /></div>)}
         </div>
       </section>
     </>

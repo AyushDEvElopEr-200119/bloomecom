@@ -16,27 +16,27 @@ export default function CartPage() {
   return (
     <div className="flex min-h-screen flex-col bg-paper">
       <header className="border-b border-ink/10 bg-white">
-        <div className="wrap relative flex h-[76px] items-center">
+        <div className="wrap relative flex h-[64px] items-center justify-between md:h-[76px]">
           <Logo dark />
-          <h1 className="absolute left-1/2 -translate-x-1/2 text-[30px]">My Shopping Bag{count > 0 && ` (${count})`}</h1>
+          <h1 className="text-[18px] md:absolute md:left-1/2 md:-translate-x-1/2 md:text-[30px]">My Shopping Bag{count > 0 && ` (${count})`}</h1>
         </div>
       </header>
 
       <main className="flex-1">
         {lines.length === 0 ? (
           <div className="py-24 text-center">
-            <p className="font-serif text-[32px]">Your shopping bag is empty</p>
+            <p className="px-5 font-serif text-[26px] md:text-[32px]">Your shopping bag is empty</p>
             <Link href="/collections/all" className="mt-6 inline-block bg-maroon px-14 py-3 text-[14px] font-medium tracking-[0.7px] text-paper uppercase">Continue Shopping</Link>
           </div>
         ) : (
-          <div className="wrap grid gap-14 py-6 lg:grid-cols-[1fr_425px]">
+          <div className="wrap grid gap-8 py-6 lg:grid-cols-[1fr_425px] lg:gap-14">
             <div className="space-y-4">
               {lines.map((l) => (
                 <div key={`${l.id}-${l.size}`} className="flex bg-white">
-                  <Link href={`/products/${l.id}`} className="h-[234px] w-[180px] shrink-0"><Img seed={l.p.seed} w={360} h={470} /></Link>
+                  <Link href={`/products/${l.id}`} className="h-[150px] w-[110px] shrink-0 md:h-[234px] md:w-[180px]"><Img seed={l.p.seed} w={360} h={470} /></Link>
                   <div className="flex flex-1 justify-between p-4">
                     <div>
-                      <p className="text-[16px]">{l.p.name}</p>
+                      <p className="text-[14px] md:text-[16px]">{l.p.name}</p>
                       <p className="mt-1 flex items-center gap-2 text-[14px] text-ink/60">
                         {l.p.colors[0] && <span className="h-4 w-4 rounded-full border border-ink/20" style={{ background: l.p.colors[0] }} />}
                         {l.size}

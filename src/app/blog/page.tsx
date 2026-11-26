@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { Img } from "@/components/ui";
 
 const nav = ["Designed for Impact", "Experiences", "Style Guide", "Events"];
@@ -21,7 +21,7 @@ export default function Blog() {
       <div className="flex items-center justify-between bg-white px-6 py-1.5 text-[10px] uppercase"><span>Bloom Journal</span><Link href="/" className="bg-maroon px-3 py-1 text-white">Shop Online</Link></div>
       <header className="border-b border-ink/10 py-4 text-center">
         <Link href="/blog" className="font-serif text-[44px] font-semibold text-maroon italic">bloom</Link>
-        <nav className="mt-3 flex justify-center gap-10 border-t border-ink/10 pt-3 text-[11px] tracking-[1px] uppercase">{nav.map((n) => <a key={n} href="#">{n}</a>)}</nav>
+        <nav className="no-scrollbar mt-3 flex justify-start gap-6 overflow-x-auto px-4 whitespace-nowrap md:justify-center md:gap-10 border-t border-ink/10 pt-3 text-[11px] tracking-[1px] uppercase">{nav.map((n) => <a key={n} href="#">{n}</a>)}</nav>
       </header>
 
       <div className="wrap grid gap-8 py-10 lg:grid-cols-[1fr_2fr_1fr]">
@@ -65,8 +65,8 @@ export default function Blog() {
       <section className="wrap space-y-10 py-14">
         <p className="inline-block bg-ink px-2 py-0.5 text-[10px] text-white uppercase">More Stories</p>
         {more.map(([t, title], i) => (
-          <a key={i} href="#" className={`flex items-center gap-8 ${i % 2 ? "flex-row-reverse" : ""}`}>
-            <div className="h-[200px] w-[340px] shrink-0"><Img seed={`bm${i}`} w={680} h={400} /></div>
+          <a key={i} href="#" className={`flex flex-col gap-4 md:flex-row md:items-center md:gap-8 ${i % 2 ? "md:flex-row-reverse" : ""}`}>
+            <div className="h-[200px] w-full shrink-0 md:w-[340px]"><Img seed={`bm${i}`} w={680} h={400} /></div>
             <div><Tag t={t} /><p className="mt-2 font-serif text-[22px]">{title}</p><p className="mt-1 text-[10px] text-ink/50">3 min read</p></div>
           </a>
         ))}

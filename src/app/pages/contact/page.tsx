@@ -35,7 +35,7 @@ export default function Contact() {
           <p>We look forward to being of service. We aim to answer all questions within 48 hours.</p>
         </div>
 
-        <h2 className="mt-12 font-serif text-[36px]">Grievances (For online purchase only)</h2>
+        <h2 className="mt-12 font-serif text-[28px] md:text-[36px]">Grievances (For online purchase only)</h2>
         <div className="mt-3 space-y-3 text-[14px]">
           <p>Please contact our Customer Support first. If your issue is not resolved, you may write to our <b>Grievance Officer</b>.</p>
           <p>1. Write to us at <a href="#" className="underline">grievances@bloom.example</a><br />2. Call <a href="#" className="underline">{contact.phone}</a> ({contact.hours})</p>

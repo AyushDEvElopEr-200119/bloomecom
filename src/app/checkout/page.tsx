@@ -26,7 +26,7 @@ export default function Checkout() {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-[980px] gap-20 px-5 py-10 md:grid-cols-[1fr_400px]">
+      <div className="mx-auto grid max-w-[980px] gap-10 px-5 py-8 md:grid-cols-[1fr_340px] md:gap-12 md:py-10 lg:grid-cols-[1fr_400px] lg:gap-20">
         <form onSubmit={(e) => { e.preventDefault(); setDone(true); }} className="space-y-3">
           <div className="flex items-baseline justify-between"><h2 className="text-[20px] font-semibold">Contact</h2><a href="#" className="text-[14px] underline">Sign in</a></div>
           <input required type="email" placeholder="Email" className={field} />
@@ -37,7 +37,7 @@ export default function Checkout() {
           <div className="grid grid-cols-2 gap-3"><input required placeholder="First name" className={field} /><input required placeholder="Last name" className={field} /></div>
           <input required placeholder="Address" className={field} />
           <input placeholder="Apartment, suite, etc. (optional)" className={field} />
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <input required placeholder="City" className={field} />
             <select className={field} defaultValue="Karnataka">{states.map((s) => <option key={s}>{s}</option>)}</select>
             <input required placeholder="PIN code" className={field} />
@@ -68,7 +68,7 @@ export default function Checkout() {
           <div className="flex gap-4 pt-10 text-[14px] underline"><Link href="/pages/returns">Terms and policies</Link><a href="#">Cookies</a></div>
         </form>
 
-        <aside className="space-y-4">
+        <aside className="order-first space-y-4 border-b border-ink/10 pb-8 md:order-none md:border-0 md:pb-0">
           {lines.length === 0 && <p className="text-[14px] text-ink/60">Your bag is empty. <Link href="/collections/all" className="underline">Shop now</Link></p>}
           {lines.map((l) => (
             <div key={`${l.id}-${l.size}`} className="flex items-center gap-4">

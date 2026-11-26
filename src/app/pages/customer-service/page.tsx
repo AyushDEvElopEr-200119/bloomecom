@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import Shell from "@/components/Shell";
 
 const cards = [
@@ -19,7 +19,7 @@ export default function CustomerService() {
         <h1 data-split className="font-serif text-[40px]">Customer Service</h1>
         <div data-stagger className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map(([t, d, h, icon]) => (
-            <Link key={t} href={h} className="flex h-[220px] flex-col items-center justify-center border border-ink/40 bg-white px-8 text-center transition hover:border-maroon hover:shadow-sm">
+            <Link key={t} href={h} className="flex h-[190px] flex-col md:h-[220px] items-center justify-center border border-ink/40 bg-white px-8 text-center transition hover:border-maroon hover:shadow-sm">
               <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round"><path d={icon} /></svg>
               <p className="mt-6 text-[16px] tracking-[1px] uppercase">{t}</p>
               <p className="mt-2 text-[14px] text-ink/80">{d}</p>

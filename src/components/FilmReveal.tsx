@@ -15,7 +15,7 @@ export default function FilmReveal() {
       const tl = gsap.timeline({
         scrollTrigger: { trigger: root.current, start: "top top", end: "+=120%", scrub: 1, pin: true },
       });
-      tl.fromTo(".film-box", { width: "34vw", height: "44vh", borderRadius: 24 }, { width: "100vw", height: "100vh", borderRadius: 0, ease: "power2.inOut" })
+      tl.fromTo(".film-box", { width: window.innerWidth < 768 ? "70vw" : "34vw", height: "44vh", borderRadius: 24 }, { width: "100vw", height: "100vh", borderRadius: 0, ease: "power2.inOut" })
         .to(".film-l", { xPercent: -120, opacity: 0, ease: "power2.in" }, 0)
         .to(".film-r", { xPercent: 120, opacity: 0, ease: "power2.in" }, 0)
         .fromTo(".film-cap", { opacity: 0, y: 40 }, { opacity: 1, y: 0 }, 0.6);

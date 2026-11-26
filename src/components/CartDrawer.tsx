@@ -27,8 +27,8 @@ export default function CartDrawer() {
             </div>
           )}
           {lines.map((l) => (
-            <div key={`${l.id}-${l.size}`} className="flex gap-4 bg-white p-4">
-              <div className="h-[152px] w-[120px] shrink-0"><Img seed={l.p.seed} w={240} h={304} /></div>
+            <div key={`${l.id}-${l.size}`} className="flex gap-3 bg-white p-3 md:gap-4 md:p-4">
+              <div className="h-[128px] w-[96px] shrink-0 md:h-[152px] md:w-[120px]"><Img seed={l.p.seed} w={240} h={304} /></div>
               <div className="flex-1">
                 <div className="flex justify-between">
                   <p className="text-[16px]">{l.p.name}</p>
@@ -54,8 +54,8 @@ export default function CartDrawer() {
         {lines.length > 0 && (
           <div className="border-t border-ink/10 px-6 py-5">
             <div className="flex justify-between text-[15px] font-medium tracking-[1px] uppercase"><span>Total Amount</span><span>{price(total)}</span></div>
-            <div className="mt-5 flex items-center gap-10">
-              <Link href="/checkout" onClick={close} className="bg-maroon px-16 py-3 text-[14px] font-medium tracking-[1px] text-paper uppercase">Checkout</Link>
+            <div className="mt-5 flex items-center gap-6 md:gap-10">
+              <Link href="/checkout" onClick={close} className="flex-1 bg-maroon px-6 py-3 text-center md:flex-none md:px-16 text-[14px] font-medium tracking-[1px] text-paper uppercase">Checkout</Link>
               <Link href="/cart" onClick={close} className="text-[14px] font-medium tracking-[1px] uppercase underline">View Bag</Link>
             </div>
           </div>

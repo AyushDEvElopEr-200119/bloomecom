@@ -29,8 +29,8 @@ export default function Footer() {
     <footer className="relative overflow-hidden bg-cocoa text-bone">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={img("footer", 1920, 1000)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-15" />
-      <div className="relative wrap grid gap-12 pt-16 pb-12 lg:grid-cols-[1fr_1fr_1.2fr]">
-        <div className="lg:border-r lg:border-bone/20 lg:pr-10">
+      <div className="relative wrap grid gap-10 pt-12 pb-10 md:grid-cols-2 md:pt-16 md:pb-12 lg:grid-cols-[1fr_1fr_1.2fr] lg:gap-12">
+        <div className="border-b border-bone/20 pb-10 md:border-0 md:pb-0 lg:border-r lg:border-bone/20 lg:pr-10">
           <p className="font-serif text-[48px] leading-none font-semibold italic text-paper">bloom</p>
           <p className="mt-1 pl-6 text-[8px] tracking-[4px] uppercase">Celebrate India</p>
           <p className="mt-5 max-w-[280px] text-[12px] leading-relaxed font-light">
@@ -52,7 +52,7 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <div className="lg:border-r lg:border-bone/20 lg:pr-10">
+        <div className="border-b border-bone/20 pb-10 md:border-0 md:pb-0 lg:border-r lg:border-bone/20 lg:pr-10">
           <p className="text-[16px] uppercase">Need Help?</p>
           <div className="mt-5 flex max-w-[260px] flex-wrap gap-2.5">
             {help.map(([l, h]) => (
@@ -63,7 +63,7 @@ export default function Footer() {
           <p className="mt-5"><span className="border-b border-bone/40 pb-1 text-[14px]">{contact.phone}</span></p>
           <p className="mt-4"><span className="border-b border-bone/40 pb-1 text-[14px] uppercase">{contact.email}</span></p>
         </div>
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12">
+        <div className="grid grid-cols-2 gap-x-6 md:col-span-2 lg:col-span-1 gap-y-10 md:gap-x-8 md:gap-y-12">
           {Object.entries(cols).map(([head, links]) => (
             <div key={head}>
               <p className="mb-4 text-[12px] font-medium uppercase">{head}</p>

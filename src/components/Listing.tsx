@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { collections, products } from "@/lib/data";
@@ -26,14 +26,14 @@ function FilterDrawer({ open, onClose, allCats, applied, onApply }: { open: bool
       ))}</div>],
     ["Price", draft.max >= 15000 ? "All" : `Under ₹${draft.max.toLocaleString("en-IN")}`,
       <div key="p" className="space-y-2">{priceBands.map(([l, v]) => (
-        <label key={l} className="flex items-center gap-2 text-[13px]"><input type="radio" checked={draft.max === v} onChange={() => setDraft((d) => ({ ...d, max: v }))} className="accent-maroon" />{l}</label>
+        <label key={l} className="flex items-center gap-2 text-[13px]"><input type="radio" checked={draft.max === v} onChange={() => setDraft((d) => ({ ...d, max: v }))} className="w-24 accent-maroon md:w-auto" />{l}</label>
       ))}</div>],
   ];
 
   return (
     <>
       <div onClick={onClose} className={`fixed inset-0 z-50 bg-black/30 backdrop-blur-sm transition-opacity ${open ? "opacity-100" : "pointer-events-none opacity-0"}`} />
-      <aside className={`fixed top-0 left-0 z-50 flex h-full w-[413px] max-w-full flex-col bg-white transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"}`}>
+      <aside className={`fixed top-0 left-0 z-50 flex h-full w-[413px] max-w-[90vw] flex-col bg-white transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"}`}>
         <div className="flex items-center justify-between border-b border-ink/10 px-4 py-6">
           <p className="text-[16px] font-medium tracking-[1px] uppercase">Filter By</p>
           <button onClick={onClose} aria-label="Close" className="text-xl">×</button>
@@ -80,7 +80,7 @@ export default function Listing({ slug }: { slug: string }) {
     <div className="wrap pb-24">
       <div data-stagger className="no-scrollbar flex gap-2 overflow-x-auto">
         {tiles.map((t) => (
-          <Link key={t} href={`/collections/${t}`} className="group relative h-[150px] w-[130px] shrink-0 overflow-hidden">
+          <Link key={t} href={`/collections/${t}`} className="group relative h-[110px] w-[96px] shrink-0 overflow-hidden md:h-[150px] md:w-[130px]">
             <Img seed={`tile-${t}`} w={300} h={360} className="transition duration-500 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             <span className="absolute bottom-2 left-3 text-[13px] text-white">{collections[t]}</span>
@@ -89,16 +89,16 @@ export default function Listing({ slug }: { slug: string }) {
       </div>
 
       <div className="mt-8 flex items-baseline gap-3">
-        <h1 className="font-serif text-[32px]">{collections[slug]}</h1>
+        <h1 className="font-serif text-[26px] md:text-[32px]">{collections[slug]}</h1>
         <span className="text-[12px] text-ink/50">{list.length} items</span>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-y border-ink/10 py-3">
         <button onClick={() => setShowFilter((s) => !s)} className="border border-ink/20 bg-white px-4 py-1.5 text-[12px]">☰ Filter</button>
-        <div className="flex items-center gap-6 text-[12px]">
+        <div className="flex flex-wrap items-center gap-4 text-[12px] md:gap-6">
           <label className="flex items-center gap-2">
             <span className="text-ink/60">Up to ₹{max.toLocaleString("en-IN")}</span>
-            <input type="range" min={300} max={15000} step={100} value={max} onChange={(e) => setMax(+e.target.value)} className="accent-maroon" />
+            <input type="range" min={300} max={15000} step={100} value={max} onChange={(e) => setMax(+e.target.value)} className="w-24 accent-maroon md:w-auto" />
           </label>
           <label className="flex items-center gap-2">
             <span className="text-ink/60">Sort by:</span>

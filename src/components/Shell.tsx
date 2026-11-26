@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import Header from "./Header";
 import Footer from "./Footer";
 
@@ -24,7 +24,7 @@ export function TextPage({ title, children, crumb, narrow }: { title: string; ch
   return (
     <Shell crumb={crumb}>
       <div className={`wrap pt-6 pb-24 ${narrow ? "max-w-[1100px]" : ""}`}>
-        <h1 data-split className="font-serif text-[40px] leading-tight">{title}</h1>
+        <h1 data-split className="font-serif text-[30px] leading-tight md:text-[40px]">{title}</h1>
         <div data-reveal className="prose-bloom mt-5 text-[14px] leading-[1.75] text-ink/85">{children}</div>
       </div>
     </Shell>

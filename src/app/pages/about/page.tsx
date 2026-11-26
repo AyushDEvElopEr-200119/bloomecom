@@ -18,11 +18,11 @@ export default function About() {
 
         <div className="relative mt-8">
           <div className="absolute inset-x-0 top-0 h-[243px] bg-maroon" />
-          <div className="relative px-7 pt-8">
+          <div className="relative px-4 pt-6 md:px-7 md:pt-8">
             <h2 className="font-serif text-[32px] text-paper">Our legacy</h2>
             <div ref={ref} className="no-scrollbar mt-4 flex gap-4 overflow-x-auto">
               {legacy.map((y, i) => (
-                <div key={y} className="relative h-[330px] w-[330px] shrink-0">
+                <div key={y} className="relative h-[240px] w-[240px] shrink-0 md:h-[330px] md:w-[330px]">
                   <Img seed={`legacy${i}`} w={660} h={660} />
                   <span className="absolute bottom-0 left-4 rounded-t-full bg-maroon px-6 pt-2 font-serif text-[36px] text-paper">{y}</span>
                 </div>
